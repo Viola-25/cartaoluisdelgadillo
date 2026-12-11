@@ -1,30 +1,108 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Editar cartão de visita</title>
-    <style>
-        /* Ajustes visuais do painel: menos ruído para quem não é técnico. */
-
-        /* Esconde o botão de "verificar pré-visualização" (não usamos deploy preview). */
-        button[class*="RefreshPreviewButton"] {
-            display: none !important;
-        }
-
-        /* Texto de ajuda (hint) com contraste melhor e leitura mais fácil. */
-        [class*="FieldHint"] {
-            color: #5b6b7c !important;
-            font-size: 13px;
-            line-height: 1.45;
-        }
-    </style>
+    <title>Editar cartão de visita — Painel</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-    <!-- Login por email/senha (Netlify Identity) -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <!-- Painel de edição -->
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Tela de login -->
+    <main id="auth-view" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <i class="fas fa-id-card" aria-hidden="true"></i>
+                <h1>Painel do Cartão Digital</h1>
+                <p>Dr. Luis Fernando Delgadillo Trigo</p>
+            </div>
+
+            <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
+            <div id="auth-success" class="alert alert-success hidden" role="status"></div>
+
+            <!-- Formulário de login -->
+            <form id="login-form" class="auth-form">
+                <div class="field">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" autocomplete="email" required placeholder="delgadillo@uol.com.br" />
+                </div>
+                <div class="field">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required placeholder="Digite sua senha" />
+                </div>
+                <button type="submit" id="login-btn" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Entrar
+                </button>
+                <div class="auth-links">
+                    <button type="button" id="forgot-password-btn" class="btn-link">Esqueci a senha</button>
+                    <a href="../" class="btn-link">Ver cartão</a>
+                </div>
+            </form>
+
+            <!-- Formulário de redefinição de senha (quando clica no link do e-mail) -->
+            <form id="recovery-form" class="auth-form hidden">
+                <p class="recovery-intro">Digite sua nova senha abaixo para acessar o painel.</p>
+                <div class="field">
+                    <label for="new-password">Nova senha</label>
+                    <input type="password" id="new-password" minlength="6" required placeholder="Mínimo de 6 caracteres" />
+                </div>
+                <div class="field">
+                    <label for="confirm-password">Confirmar nova senha</label>
+                    <input type="password" id="confirm-password" minlength="6" required placeholder="Repita a nova senha" />
+                </div>
+                <button type="submit" id="save-password-btn" class="btn btn-primary btn-block">
+                    Salvar nova senha
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Painel principal (autenticado) -->
+    <div id="admin-view" class="admin-shell hidden">
+        <header class="topbar">
+            <div class="topbar-left">
+                <span class="topbar-title"><i class="fas fa-id-card" aria-hidden="true"></i> Cartão de Visita</span>
+                <span id="user-email-badge" class="user-badge"></span>
+            </div>
+            <div class="topbar-actions">
+                <a href="../" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver site
+                </a>
+                <button type="button" id="logout-btn" class="btn btn-outline-danger">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <div class="admin-layout">
+            <nav class="sidebar" aria-label="Seções do cartão">
+                <div class="sidebar-title">Escolha o que editar</div>
+                <ul id="nav-list" class="nav-list">
+                    <li><button type="button" class="nav-btn active" data-tab="identidade"><i class="fas fa-user" aria-hidden="true"></i> 1. Nome, foto e especialidade</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="resumo"><i class="fas fa-align-left" aria-hidden="true"></i> 2. Resumo profissional</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="contatos"><i class="fas fa-address-book" aria-hidden="true"></i> 3. Contatos</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="formacao"><i class="fas fa-graduation-cap" aria-hidden="true"></i> 4. Formação acadêmica</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="experiencias"><i class="fas fa-briefcase" aria-hidden="true"></i> 5. Experiências profissionais</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="links"><i class="fas fa-link" aria-hidden="true"></i> 6. Links</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="fotos"><i class="fas fa-images" aria-hidden="true"></i> 7. Fotos</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="arquivos"><i class="fas fa-folder-open" aria-hidden="true"></i> 8. Arquivos</button></li>
+                    <li><button type="button" class="nav-btn" data-tab="aparencia"><i class="fas fa-palette" aria-hidden="true"></i> 9. Aparência e Seções</button></li>
+                </ul>
+            </nav>
+
+            <section class="editor-area">
+                <div id="global-status" class="alert hidden" role="status"></div>
+                <div id="tab-content" class="panel-card">
+                    <p class="loading-text">Carregando dados do painel…</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="../supabase-config.js"></script>
+    <script src="admin.js"></script>
 </body>
 </html>
