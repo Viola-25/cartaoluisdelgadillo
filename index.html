@@ -14,6 +14,7 @@
             --secondary-color: #4a90e2;
             --accent-color: #f8f9fa;
             --text-color: #2c3e50;
+            --bg-color: #f5f7fa;
             --light-gray: #ecf0f1;
             --border-color: #e1e8ed;
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -30,7 +31,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: var(--text-color);
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background: linear-gradient(135deg, var(--bg-color) 0%, #c3cfe2 100%);
             min-height: 100vh;
         }
 
@@ -88,12 +89,24 @@
             box-shadow: var(--shadow-hover);
         }
 
+        .header-cover {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--primary-color);
+        }
+
         .header {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
             padding: 40px 30px;
             text-align: center;
             position: relative;
+        }
+
+        .header.has-cover {
+            padding-top: 24px;
         }
 
         .header::before {
@@ -124,6 +137,10 @@
             z-index: 1;
         }
 
+        .header.has-cover .profile-photo {
+            margin-top: -90px;
+        }
+
         .doctor-name {
             font-size: 2.2em;
             font-weight: 700;
@@ -140,6 +157,67 @@
             z-index: 1;
         }
 
+        .header-bio {
+            max-width: 650px;
+            margin: 12px auto 0;
+            font-size: 0.98em;
+            opacity: 0.92;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-location {
+            margin-top: 14px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.95em;
+            opacity: 0.95;
+        }
+
+        .header-location a {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .header-actions {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 25px;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            font-size: 0.92em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .header-action-btn:hover {
+            background: white;
+            color: var(--primary-color);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
         .content {
             padding: 40px 30px;
         }
@@ -150,10 +228,15 @@
             animation: fadeInUp 0.6s ease forwards;
         }
 
-        .section:nth-child(1) { animation-delay: 0.2s; }
-        .section:nth-child(2) { animation-delay: 0.4s; }
-        .section:nth-child(3) { animation-delay: 0.6s; }
-        .section:nth-child(4) { animation-delay: 0.8s; }
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.15s; }
+        .section:nth-child(2) { animation-delay: 0.25s; }
+        .section:nth-child(3) { animation-delay: 0.35s; }
+        .section:nth-child(4) { animation-delay: 0.45s; }
+        .section:nth-child(n+5) { animation-delay: 0.55s; }
 
         @keyframes fadeInUp {
             from {
@@ -304,12 +387,33 @@
 
         .summary-text {
             text-align: justify;
-            color: #555;
+            color: var(--text-color);
+            opacity: 0.9;
             line-height: 1.7;
         }
 
         .summary-text p + p {
             margin-top: 12px;
+        }
+
+        .custom-section-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 10px 18px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .custom-section-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
         }
 
         .experience-item {
@@ -357,6 +461,111 @@
             font-style: italic;
         }
 
+        /* Galeria de fotos */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .photo-card {
+            background: var(--accent-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 10px 12px;
+            font-size: 0.9em;
+            color: var(--text-color);
+        }
+
+        /* Lista de arquivos */
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            background: var(--accent-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .file-item:hover {
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .file-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-title {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 2px;
+        }
+
+        .file-desc {
+            font-size: 0.9em;
+            color: #6c7a89;
+        }
+
+        .file-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            font-size: 0.88em;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background 0.2s ease;
+        }
+
+        .file-download-btn:hover {
+            background: var(--secondary-color);
+        }
+
         .footer {
             text-align: center;
             padding: 30px;
@@ -367,7 +576,7 @@
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
         .status-message {
@@ -386,6 +595,105 @@
             border-radius: 4px;
         }
 
+        /* Modais (QR Code e Lightbox de fotos) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .modal-card {
+            background: white;
+            color: var(--text-color);
+            border-radius: 16px;
+            max-width: 380px;
+            width: 100%;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light-gray);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .modal-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary-color);
+        }
+
+        .modal-subtitle {
+            font-size: 0.9em;
+            color: #6c7a89;
+            margin-bottom: 18px;
+        }
+
+        .qr-container {
+            display: inline-flex;
+            padding: 14px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .qr-container svg,
+        .qr-container img {
+            width: 210px;
+            height: 210px;
+            display: block;
+        }
+
+        .qr-url {
+            font-size: 0.8em;
+            color: #6c7a89;
+            word-break: break-all;
+            margin-bottom: 14px;
+        }
+
+        .lightbox-card {
+            background: white;
+            border-radius: 14px;
+            max-width: 720px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .lightbox-card img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #111827;
+            display: block;
+        }
+
+        .lightbox-caption {
+            padding: 14px 20px;
+            font-size: 0.95em;
+            color: var(--text-color);
+            text-align: center;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 10px;
@@ -402,6 +710,14 @@
 
             .header {
                 padding: 30px 20px;
+            }
+
+            .header-cover {
+                height: 135px;
+            }
+
+            .header.has-cover .profile-photo {
+                margin-top: -72px;
             }
 
             .profile-photo {
@@ -442,6 +758,16 @@
             .experience-status {
                 align-self: flex-start;
             }
+
+            .file-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .file-download-btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         @media (max-width: 480px) {
@@ -480,7 +806,6 @@
             transform: scale(1.1) rotate(10deg);
             box-shadow: var(--shadow-hover);
         }
-
     </style>
 </head>
 <body>
@@ -491,10 +816,23 @@
 
     <div class="container">
         <div class="business-card">
-            <div class="header">
+            <div class="header-cover hidden" id="header-cover"></div>
+            <div class="header" id="card-header">
                 <div class="profile-photo" id="profile-photo"></div>
                 <h1 class="doctor-name" id="doctor-name"></h1>
                 <p class="specialty" id="specialty"></p>
+                <p class="header-bio hidden" id="header-bio"></p>
+                <div class="header-location hidden" id="header-location"></div>
+                <div class="header-actions hidden" id="header-actions">
+                    <button type="button" class="header-action-btn hidden" id="save-vcard-btn">
+                        <i class="fas fa-address-card" aria-hidden="true"></i>
+                        <span id="save-vcard-label">Salvar contato</span>
+                    </button>
+                    <button type="button" class="header-action-btn hidden" id="qr-btn">
+                        <i class="fas fa-qrcode" aria-hidden="true"></i>
+                        <span id="qr-btn-label">QR Code</span>
+                    </button>
+                </div>
             </div>
 
             <div class="content" id="content">
@@ -512,31 +850,68 @@
         <i class="fas fa-share-alt"></i>
     </button>
 
+    <!-- Modal de QR Code -->
+    <div class="modal-backdrop hidden" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="qr-modal-close" aria-label="Fechar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h2 class="modal-title" id="qr-modal-title">QR Code</h2>
+            <p class="modal-subtitle" id="qr-modal-subtitle"></p>
+            <div class="qr-container" id="qr-container"></div>
+            <p class="qr-url" id="qr-url"></p>
+            <button type="button" class="custom-section-link" id="qr-download-btn" style="border:none;cursor:pointer;">
+                <i class="fas fa-download" aria-hidden="true"></i>
+                <span id="qr-download-label">Baixar QR Code</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Lightbox de Foto -->
+    <div class="modal-backdrop hidden" id="photo-modal" role="dialog" aria-modal="true">
+        <div class="lightbox-card">
+            <button type="button" class="modal-close" id="photo-modal-close" aria-label="Fechar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <img id="photo-modal-img" alt="">
+            <div class="lightbox-caption hidden" id="photo-modal-caption"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="supabase-config.js"></script>
     <script>
         (function () {
             'use strict';
 
-            // O conteúdo vive em content/*.json.
-            // Para editar sem mexer em código, use /admin (Decap CMS).
-            const CONTENT_FILES = {
-                identidade: 'content/identidade.json',
-                resumo: 'content/resumo.json',
-                contatos: 'content/contatos.json',
-                formacao: 'content/formacao.json',
-                experiencias: 'content/experiencias.json'
-            };
-
-            // Títulos das seções: fixos no código, não precisam de edição.
-            const TITULOS = {
-                resumo: { pt: 'RESUMO PROFISSIONAL', es: 'RESUMEN PROFESIONAL' },
-                contatos: { pt: 'CONTATOS', es: 'CONTACTOS' },
-                formacao: { pt: 'FORMAÇÃO ACADÊMICA', es: 'FORMACIÓN ACADÉMICA' },
-                experiencias: { pt: 'EXPERIÊNCIAS PROFISSIONAIS', es: 'EXPERIENCIAS PROFESIONALES' }
-            };
-
-            const RODAPE = {
-                pt: 'Todos os direitos reservados.',
-                es: 'Todos los derechos reservados.'
+            const UI_TEXT = {
+                pt: {
+                    loading: 'Carregando…',
+                    saveContact: 'Salvar contato',
+                    qrCode: 'QR Code',
+                    qrSubtitle: 'Aponte a câmera do celular para abrir o cartão',
+                    qrDownload: 'Baixar QR Code',
+                    seeMap: 'Ver no mapa',
+                    downloadFile: 'Baixar',
+                    shareCopied: 'Link do cartão copiado para a área de transferência!',
+                    shareTitleFallback: 'Cartão de Visita Digital',
+                    loadError: 'Não foi possível carregar os dados do cartão agora. Tente atualizar a página em instantes.',
+                    configError: 'Configuração do Supabase ausente em supabase-config.js.'
+                },
+                es: {
+                    loading: 'Cargando…',
+                    saveContact: 'Guardar contacto',
+                    qrCode: 'Código QR',
+                    qrSubtitle: 'Apunte la cámara del móvil para abrir la tarjeta',
+                    qrDownload: 'Descargar código QR',
+                    seeMap: 'Ver en el mapa',
+                    downloadFile: 'Descargar',
+                    shareCopied: '¡Enlace de la tarjeta copiado al portapapeles!',
+                    shareTitleFallback: 'Tarjeta de Visita Digital',
+                    loadError: 'No se pudieron cargar los datos de la tarjeta en este momento. Intente recargar la página.',
+                    configError: 'Falta la configuración de Supabase en supabase-config.js.'
+                }
             };
 
             const ICONS = {
@@ -549,6 +924,16 @@
                 site: 'fas fa-globe'
             };
 
+            const DEFAULT_SECOES = [
+                { chave: 'contatos', tipo: 'builtin', ordem: 1, titulo_pt: 'CONTATOS', titulo_es: 'CONTACTOS', icone: 'fas fa-address-book', visivel: true },
+                { chave: 'resumo', tipo: 'builtin', ordem: 2, titulo_pt: 'RESUMO PROFISSIONAL', titulo_es: 'RESUMEN PROFESIONAL', icone: 'fas fa-info-circle', visivel: true },
+                { chave: 'formacao', tipo: 'builtin', ordem: 3, titulo_pt: 'FORMAÇÃO ACADÊMICA', titulo_es: 'FORMACIÓN ACADÉMICA', icone: 'fas fa-graduation-cap', visivel: true },
+                { chave: 'experiencias', tipo: 'builtin', ordem: 4, titulo_pt: 'EXPERIÊNCIAS PROFISSIONAIS', titulo_es: 'EXPERIENCIAS PROFESIONALES', icone: 'fas fa-briefcase', visivel: true },
+                { chave: 'links', tipo: 'builtin', ordem: 5, titulo_pt: 'LINKS', titulo_es: 'ENLACES', icone: 'fas fa-link', visivel: true },
+                { chave: 'fotos', tipo: 'builtin', ordem: 6, titulo_pt: 'FOTOS', titulo_es: 'FOTOS', icone: 'fas fa-images', visivel: true },
+                { chave: 'arquivos', tipo: 'builtin', ordem: 7, titulo_pt: 'ARQUIVOS E DOCUMENTOS', titulo_es: 'ARCHIVOS Y DOCUMENTOS', icone: 'fas fa-folder-open', visivel: true }
+            ];
+
             const langButtons = document.querySelectorAll('.lang-btn');
             const contentEl = document.getElementById('content');
             const footerEl = document.getElementById('footer-text');
@@ -557,21 +942,12 @@
             let data = null;
             let lang = localStorage.getItem('preferredLanguage') === 'es' ? 'es' : 'pt';
 
-            function esc(value) {
-                return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
-                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-                });
+            function t(key) {
+                return (UI_TEXT[lang] && UI_TEXT[lang][key]) || UI_TEXT.pt[key] || '';
             }
 
-            // Campo de texto bilingue: { pt: "...", es: "..." }
-            function pick(field) {
-                if (field == null) return '';
-                if (typeof field === 'string') return field;
-                return field[lang] || field.pt || field.es || '';
-            }
-
-            // Campo de texto bilingue "achatado": base_pt / base_es.
-            // Se a versão no idioma atual estiver vazia, usa o português.
+            // Campo de texto bilíngue achatado: base_pt / base_es.
+            // Se espanhol estiver vazio, exibe o português.
             function tr(obj, base) {
                 if (!obj) return '';
                 const pt = obj[base + '_pt'] || '';
@@ -579,10 +955,45 @@
                 return lang === 'es' ? (es || pt) : (pt || es);
             }
 
-            function sectionTitle(icon, text) {
+            function pickPtEs(obj) {
+                if (!obj) return '';
+                const pt = obj.pt || '';
+                const es = obj.es || '';
+                return lang === 'es' ? (es || pt) : (pt || es);
+            }
+
+            function sanitizeIconClass(cls, fallback) {
+                const raw = String(cls || '').trim();
+                if (/^[a-z0-9\s-]+$/i.test(raw) && raw.includes('fa-')) {
+                    return raw;
+                }
+                return fallback || 'fas fa-circle';
+            }
+
+            function sanitizeUrl(url) {
+                const raw = String(url || '').trim();
+                if (!raw) return '#';
+                if (/^(https?:|mailto:|tel:)/i.test(raw) || raw.startsWith('/') || raw.startsWith('#')) {
+                    return raw;
+                }
+                return 'https://' + raw;
+            }
+
+            function sanitizeCssColor(color, fallback) {
+                const raw = String(color || '').trim();
+                return /^#[0-9a-f]{3,8}$/i.test(raw) ? raw : fallback;
+            }
+
+            function sectionTitle(iconClass, text) {
                 const h2 = document.createElement('h2');
                 h2.className = 'section-title';
-                h2.innerHTML = '<i class="' + icon + ' section-icon" aria-hidden="true"></i><span>' + esc(text) + '</span>';
+                const icon = document.createElement('i');
+                icon.className = sanitizeIconClass(iconClass, 'fas fa-layer-group') + ' section-icon';
+                icon.setAttribute('aria-hidden', 'true');
+                const span = document.createElement('span');
+                span.textContent = text;
+                h2.appendChild(icon);
+                h2.appendChild(span);
                 return h2;
             }
 
@@ -592,15 +1003,16 @@
                 return section;
             }
 
-            function buildContatos(contatos) {
+            function buildContatos(sec, itens) {
+                if (!itens || itens.length === 0) return null;
                 const section = newSection();
-                section.appendChild(sectionTitle('fas fa-address-book', pick(TITULOS.contatos)));
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-address-book', tr(sec, 'titulo') || 'CONTATOS'));
 
                 const grid = document.createElement('div');
                 grid.className = 'contact-info';
 
-                (contatos.itens || []).forEach(function (item) {
-                    const link = item.link || '#';
+                itens.forEach(function (item) {
+                    const link = sanitizeUrl(item.link || '#');
                     const a = document.createElement('a');
                     a.className = 'contact-item';
                     a.href = link;
@@ -611,7 +1023,10 @@
 
                     const icon = document.createElement('div');
                     icon.className = 'contact-icon';
-                    icon.innerHTML = '<i class="' + (ICONS[item.tipo] || ICONS.site) + '" aria-hidden="true"></i>';
+                    const i = document.createElement('i');
+                    i.className = sanitizeIconClass(item.icone || ICONS[item.tipo], ICONS.site);
+                    i.setAttribute('aria-hidden', 'true');
+                    icon.appendChild(i);
 
                     const text = document.createElement('div');
                     text.className = 'contact-text';
@@ -635,16 +1050,19 @@
                 return section;
             }
 
-            function buildResumo(resumo) {
+            function buildResumo(sec, paragrafos) {
+                if (!paragrafos || paragrafos.length === 0) return null;
                 const section = newSection();
-                section.appendChild(sectionTitle('fas fa-info-circle', pick(TITULOS.resumo)));
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-info-circle', tr(sec, 'titulo') || 'RESUMO PROFISSIONAL'));
 
                 const wrapper = document.createElement('div');
                 wrapper.className = 'summary-text';
 
-                (resumo.paragrafos || []).forEach(function (paragrafo) {
+                paragrafos.forEach(function (paragrafo) {
+                    const text = pickPtEs(paragrafo);
+                    if (!text) return;
                     const p = document.createElement('p');
-                    p.textContent = pick(paragrafo);
+                    p.textContent = text;
                     wrapper.appendChild(p);
                 });
 
@@ -652,14 +1070,15 @@
                 return section;
             }
 
-            function buildFormacao(formacao) {
+            function buildFormacao(sec, itens) {
+                if (!itens || itens.length === 0) return null;
                 const section = newSection();
-                section.appendChild(sectionTitle('fas fa-graduation-cap', pick(TITULOS.formacao)));
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-graduation-cap', tr(sec, 'titulo') || 'FORMAÇÃO ACADÊMICA'));
 
                 const timeline = document.createElement('div');
                 timeline.className = 'timeline';
 
-                (formacao.itens || []).forEach(function (item) {
+                itens.forEach(function (item) {
                     const el = document.createElement('div');
                     el.className = 'timeline-item';
 
@@ -689,11 +1108,12 @@
                 return section;
             }
 
-            function buildExperiencias(experiencias) {
+            function buildExperiencias(sec, itens) {
+                if (!itens || itens.length === 0) return null;
                 const section = newSection();
-                section.appendChild(sectionTitle('fas fa-briefcase', pick(TITULOS.experiencias)));
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-briefcase', tr(sec, 'titulo') || 'EXPERIÊNCIAS PROFISSIONAIS'));
 
-                (experiencias.itens || []).forEach(function (item) {
+                itens.forEach(function (item) {
                     const el = document.createElement('div');
                     el.className = 'experience-item';
 
@@ -728,28 +1148,383 @@
                 return section;
             }
 
+            function buildLinks(sec, itens) {
+                if (!itens || itens.length === 0) return null;
+                const section = newSection();
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-link', tr(sec, 'titulo') || 'LINKS'));
+
+                const grid = document.createElement('div');
+                grid.className = 'contact-info';
+
+                itens.forEach(function (item) {
+                    const url = sanitizeUrl(item.url || '#');
+                    const a = document.createElement('a');
+                    a.className = 'contact-item';
+                    a.href = url;
+                    if (/^https?:/i.test(url)) {
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+
+                    const icon = document.createElement('div');
+                    icon.className = 'contact-icon';
+                    const i = document.createElement('i');
+                    i.className = sanitizeIconClass(item.icone, 'fas fa-link');
+                    i.setAttribute('aria-hidden', 'true');
+                    icon.appendChild(i);
+
+                    const text = document.createElement('div');
+                    text.className = 'contact-text';
+
+                    const label = document.createElement('div');
+                    label.className = 'contact-label';
+                    label.textContent = tr(item, 'rotulo');
+
+                    const value = document.createElement('div');
+                    value.className = 'contact-value';
+                    value.textContent = tr(item, 'valor');
+
+                    text.appendChild(label);
+                    text.appendChild(value);
+                    a.appendChild(icon);
+                    a.appendChild(text);
+                    grid.appendChild(a);
+                });
+
+                section.appendChild(grid);
+                return section;
+            }
+
+            function buildFotos(sec, itens) {
+                if (!itens || itens.length === 0) return null;
+                const section = newSection();
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-images', tr(sec, 'titulo') || 'FOTOS'));
+
+                const gallery = document.createElement('div');
+                gallery.className = 'photo-gallery';
+
+                itens.forEach(function (item) {
+                    if (!item.url) return;
+                    const captionText = tr(item, 'legenda');
+                    const card = document.createElement('div');
+                    card.className = 'photo-card';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+
+                    const img = document.createElement('img');
+                    img.src = item.url;
+                    img.alt = captionText || 'Foto';
+                    img.loading = 'lazy';
+                    card.appendChild(img);
+
+                    if (captionText) {
+                        const cap = document.createElement('div');
+                        cap.className = 'photo-caption';
+                        cap.textContent = captionText;
+                        card.appendChild(cap);
+                    }
+
+                    function openLightbox() {
+                        const modal = document.getElementById('photo-modal');
+                        const modalImg = document.getElementById('photo-modal-img');
+                        const modalCap = document.getElementById('photo-modal-caption');
+                        modalImg.src = item.url;
+                        modalImg.alt = captionText || 'Foto';
+                        if (captionText) {
+                            modalCap.textContent = captionText;
+                            modalCap.classList.remove('hidden');
+                        } else {
+                            modalCap.classList.add('hidden');
+                        }
+                        modal.classList.remove('hidden');
+                    }
+
+                    card.addEventListener('click', openLightbox);
+                    card.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openLightbox();
+                        }
+                    });
+
+                    gallery.appendChild(card);
+                });
+
+                section.appendChild(gallery);
+                return section;
+            }
+
+            function getFileIcon(mime, filename) {
+                const lower = (String(mime || '') + ' ' + String(filename || '')).toLowerCase();
+                if (lower.includes('pdf')) return 'fas fa-file-pdf';
+                if (lower.includes('word') || lower.includes('.doc')) return 'fas fa-file-word';
+                if (lower.includes('powerpoint') || lower.includes('presentation') || lower.includes('.ppt')) return 'fas fa-file-powerpoint';
+                if (lower.includes('excel') || lower.includes('spreadsheet') || lower.includes('.xls')) return 'fas fa-file-excel';
+                if (lower.includes('image')) return 'fas fa-file-image';
+                return 'fas fa-file-alt';
+            }
+
+            function buildArquivos(sec, itens) {
+                if (!itens || itens.length === 0) return null;
+                const section = newSection();
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-folder-open', tr(sec, 'titulo') || 'ARQUIVOS E DOCUMENTOS'));
+
+                const list = document.createElement('div');
+                list.className = 'file-list';
+
+                itens.forEach(function (item) {
+                    if (!item.url) return;
+                    const row = document.createElement('div');
+                    row.className = 'file-item';
+
+                    const icon = document.createElement('div');
+                    icon.className = 'file-icon';
+                    const i = document.createElement('i');
+                    i.className = getFileIcon(item.tipo_mime, item.nome_arquivo || item.url);
+                    i.setAttribute('aria-hidden', 'true');
+                    icon.appendChild(i);
+
+                    const info = document.createElement('div');
+                    info.className = 'file-info';
+
+                    const title = document.createElement('div');
+                    title.className = 'file-title';
+                    title.textContent = tr(item, 'titulo') || item.nome_arquivo || 'Documento';
+                    info.appendChild(title);
+
+                    const descText = tr(item, 'descricao');
+                    if (descText) {
+                        const desc = document.createElement('div');
+                        desc.className = 'file-desc';
+                        desc.textContent = descText;
+                        info.appendChild(desc);
+                    }
+
+                    const btn = document.createElement('a');
+                    btn.className = 'file-download-btn';
+                    btn.href = sanitizeUrl(item.url);
+                    btn.target = '_blank';
+                    btn.rel = 'noopener noreferrer';
+                    btn.setAttribute('download', item.nome_arquivo || '');
+
+                    const dlIcon = document.createElement('i');
+                    dlIcon.className = 'fas fa-download';
+                    dlIcon.setAttribute('aria-hidden', 'true');
+                    const dlLabel = document.createElement('span');
+                    dlLabel.textContent = t('downloadFile');
+                    btn.appendChild(dlIcon);
+                    btn.appendChild(dlLabel);
+
+                    row.appendChild(icon);
+                    row.appendChild(info);
+                    row.appendChild(btn);
+                    list.appendChild(row);
+                });
+
+                section.appendChild(list);
+                return section;
+            }
+
+            function buildCustomSection(sec) {
+                const texto = tr(sec, 'conteudo');
+                const linkTexto = tr(sec, 'link_texto');
+                const linkUrl = sec.link_url ? sanitizeUrl(sec.link_url) : '';
+                if (!texto && !linkUrl) return null;
+
+                const section = newSection();
+                section.appendChild(sectionTitle(sec.icone || 'fas fa-layer-group', tr(sec, 'titulo')));
+
+                if (texto) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'summary-text';
+                    texto.split(/\n+/).forEach(function (linha) {
+                        const trimmed = linha.trim();
+                        if (!trimmed) return;
+                        const p = document.createElement('p');
+                        p.textContent = trimmed;
+                        wrapper.appendChild(p);
+                    });
+                    section.appendChild(wrapper);
+                }
+
+                if (linkUrl && linkUrl !== '#') {
+                    const a = document.createElement('a');
+                    a.className = 'custom-section-link';
+                    a.href = linkUrl;
+                    if (/^https?:/i.test(linkUrl)) {
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+                    const icon = document.createElement('i');
+                    icon.className = 'fas fa-external-link-alt';
+                    icon.setAttribute('aria-hidden', 'true');
+                    const span = document.createElement('span');
+                    span.textContent = linkTexto || linkUrl;
+                    a.appendChild(icon);
+                    a.appendChild(span);
+                    section.appendChild(a);
+                }
+
+                return section;
+            }
+
+            function applyTheme(identidade) {
+                const root = document.documentElement.style;
+                const primary = sanitizeCssColor(identidade.cor_primaria, '#2c5aa0');
+                const secondary = sanitizeCssColor(identidade.cor_secundaria, '#4a90e2');
+                const bg = sanitizeCssColor(identidade.cor_fundo, '#f5f7fa');
+                const text = sanitizeCssColor(identidade.cor_texto, '#2c3e50');
+
+                root.setProperty('--primary-color', primary);
+                root.setProperty('--secondary-color', secondary);
+                root.setProperty('--bg-color', bg);
+                root.setProperty('--text-color', text);
+
+                if (bg.toLowerCase() !== '#f5f7fa') {
+                    document.body.style.background = bg;
+                } else {
+                    document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+                }
+
+                const themeMeta = document.querySelector('meta[name="theme-color"]');
+                if (themeMeta) themeMeta.setAttribute('content', primary);
+            }
+
             function render() {
                 if (!data) return;
 
                 const identidade = data.identidade || {};
                 const nome = identidade.nome || '';
+                const especialidade = tr(identidade, 'especialidade');
 
                 document.documentElement.lang = lang;
-                document.title = (nome || 'Cartão de visita') + ' - ' + tr(identidade, 'especialidade');
+                document.title = (nome || t('shareTitleFallback')) + (especialidade ? ' - ' + especialidade : '');
+
+                applyTheme(identidade);
+
+                const coverEl = document.getElementById('header-cover');
+                const headerEl = document.getElementById('card-header');
+                if (identidade.mostrar_capa && identidade.capa_url) {
+                    coverEl.style.backgroundImage = 'url("' + encodeURI(identidade.capa_url) + '")';
+                    coverEl.classList.remove('hidden');
+                    headerEl.classList.add('has-cover');
+                } else {
+                    coverEl.style.backgroundImage = '';
+                    coverEl.classList.add('hidden');
+                    headerEl.classList.remove('has-cover');
+                }
 
                 const photo = document.getElementById('profile-photo');
-                photo.style.backgroundImage = identidade.foto ? 'url("' + identidade.foto + '")' : '';
+                if (identidade.mostrar_foto !== false && identidade.foto_url) {
+                    photo.style.backgroundImage = 'url("' + encodeURI(identidade.foto_url) + '")';
+                    photo.classList.remove('hidden');
+                } else {
+                    photo.style.backgroundImage = '';
+                    photo.classList.add('hidden');
+                }
 
-                document.getElementById('doctor-name').textContent = nome;
-                document.getElementById('specialty').textContent = tr(identidade, 'especialidade');
+                const nameEl = document.getElementById('doctor-name');
+                if (identidade.mostrar_nome !== false && nome) {
+                    nameEl.textContent = nome;
+                    nameEl.classList.remove('hidden');
+                } else {
+                    nameEl.textContent = '';
+                    nameEl.classList.add('hidden');
+                }
+
+                const specEl = document.getElementById('specialty');
+                if (identidade.mostrar_especialidade !== false && especialidade) {
+                    specEl.textContent = especialidade;
+                    specEl.classList.remove('hidden');
+                } else {
+                    specEl.textContent = '';
+                    specEl.classList.add('hidden');
+                }
+
+                const bioEl = document.getElementById('header-bio');
+                const bioText = tr(identidade, 'bio');
+                if (identidade.mostrar_bio && bioText) {
+                    bioEl.textContent = bioText;
+                    bioEl.classList.remove('hidden');
+                } else {
+                    bioEl.textContent = '';
+                    bioEl.classList.add('hidden');
+                }
+
+                const locEl = document.getElementById('header-location');
+                const endereco = tr(identidade, 'endereco');
+                const mapaUrl = identidade.mapa_url ? sanitizeUrl(identidade.mapa_url) : '';
+                locEl.innerHTML = '';
+                if (identidade.mostrar_localizacao && (endereco || (mapaUrl && mapaUrl !== '#'))) {
+                    const pin = document.createElement('i');
+                    pin.className = 'fas fa-map-marker-alt';
+                    pin.setAttribute('aria-hidden', 'true');
+                    locEl.appendChild(pin);
+
+                    if (endereco) {
+                        const addrSpan = document.createElement('span');
+                        addrSpan.textContent = endereco;
+                        locEl.appendChild(addrSpan);
+                    }
+                    if (mapaUrl && mapaUrl !== '#') {
+                        const mapLink = document.createElement('a');
+                        mapLink.href = mapaUrl;
+                        mapLink.target = '_blank';
+                        mapLink.rel = 'noopener noreferrer';
+                        mapLink.textContent = t('seeMap');
+                        locEl.appendChild(mapLink);
+                    }
+                    locEl.classList.remove('hidden');
+                } else {
+                    locEl.classList.add('hidden');
+                }
+
+                const saveBtn = document.getElementById('save-vcard-btn');
+                const qrBtn = document.getElementById('qr-btn');
+                const actionsWrap = document.getElementById('header-actions');
+                document.getElementById('save-vcard-label').textContent = t('saveContact');
+                document.getElementById('qr-btn-label').textContent = t('qrCode');
+
+                const showVcard = identidade.mostrar_salvar_contato !== false;
+                const showQr = identidade.mostrar_qrcode !== false;
+                saveBtn.classList.toggle('hidden', !showVcard);
+                qrBtn.classList.toggle('hidden', !showQr);
+                actionsWrap.classList.toggle('hidden', !showVcard && !showQr);
+
+                const shareBtn = document.getElementById('share-btn');
+                shareBtn.classList.toggle('hidden', identidade.mostrar_compartilhar === false);
 
                 contentEl.innerHTML = '';
-                if (data.contatos) contentEl.appendChild(buildContatos(data.contatos));
-                if (data.resumo) contentEl.appendChild(buildResumo(data.resumo));
-                if (data.formacao) contentEl.appendChild(buildFormacao(data.formacao));
-                if (data.experiencias) contentEl.appendChild(buildExperiencias(data.experiencias));
+                const secoes = (data.secoes && data.secoes.length > 0) ? data.secoes : DEFAULT_SECOES;
 
-                footerEl.textContent = '© ' + new Date().getFullYear() + ' ' + nome + '. ' + pick(RODAPE);
+                secoes.forEach(function (sec) {
+                    if (sec.visivel === false) return;
+                    let el = null;
+
+                    if (sec.tipo === 'custom') {
+                        el = buildCustomSection(sec);
+                    } else if (sec.chave === 'contatos') {
+                        el = buildContatos(sec, data.contatos);
+                    } else if (sec.chave === 'resumo') {
+                        el = buildResumo(sec, data.resumo);
+                    } else if (sec.chave === 'formacao') {
+                        el = buildFormacao(sec, data.formacao);
+                    } else if (sec.chave === 'experiencias') {
+                        el = buildExperiencias(sec, data.experiencias);
+                    } else if (sec.chave === 'links') {
+                        el = buildLinks(sec, data.links);
+                    } else if (sec.chave === 'fotos') {
+                        el = buildFotos(sec, data.fotos);
+                    } else if (sec.chave === 'arquivos') {
+                        el = buildArquivos(sec, data.arquivos);
+                    }
+
+                    if (el) contentEl.appendChild(el);
+                });
+
+                const rodape = tr(identidade, 'rodape') || 'Todos os direitos reservados.';
+                const nomeRodape = (identidade.mostrar_nome !== false && nome) ? (' ' + nome + '.') : '';
+                footerEl.textContent = '© ' + new Date().getFullYear() + nomeRodape + ' ' + rodape;
 
                 langButtons.forEach(function (btn) {
                     btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -761,6 +1536,135 @@
                 statusEl.textContent = message;
             }
 
+            function vcardEscape(str) {
+                return String(str || '')
+                    .replace(/\\/g, '\\\\')
+                    .replace(/\n/g, '\\n')
+                    .replace(/;/g, '\\;')
+                    .replace(/,/g, '\\,');
+            }
+
+            function generateAndDownloadVCard() {
+                if (!data || !data.identidade) return;
+                const id = data.identidade;
+                const nome = id.nome || 'Contato';
+                const parts = nome.trim().split(/\s+/);
+                const firstName = parts[0] || '';
+                const lastName = parts.length > 1 ? parts.slice(1).join(' ') : '';
+                const especialidade = tr(id, 'especialidade');
+                const endereco = tr(id, 'endereco');
+
+                const lines = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:' + vcardEscape(nome),
+                    'N:' + vcardEscape(lastName) + ';' + vcardEscape(firstName) + ';;;',
+                    especialidade ? 'TITLE:' + vcardEscape(especialidade) : '',
+                    id.foto_url ? 'PHOTO;VALUE=URI:' + id.foto_url : '',
+                    endereco ? 'ADR;TYPE=WORK:;;' + vcardEscape(endereco) + ';;;;' : '',
+                    'URL:' + window.location.href
+                ];
+
+                (data.contatos || []).forEach(function (c) {
+                    const link = String(c.link || '');
+                    const val = tr(c, 'valor') || '';
+                    if (c.tipo === 'email' || link.toLowerCase().startsWith('mailto:')) {
+                        const email = link.replace(/^mailto:/i, '').trim() || val;
+                        if (email) lines.push('EMAIL;TYPE=INTERNET:' + email);
+                    } else if (c.tipo === 'telefone' || link.toLowerCase().startsWith('tel:')) {
+                        const phone = link.replace(/^tel:/i, '').trim() || val;
+                        if (phone) lines.push('TEL;TYPE=CELL,VOICE:' + phone);
+                    } else if (c.tipo === 'whatsapp') {
+                        const waDigits = link.replace(/\D+/g, '');
+                        if (waDigits) lines.push('TEL;TYPE=CELL:' + '+' + waDigits);
+                        if (/^https?:/i.test(link)) lines.push('URL;TYPE=WhatsApp:' + link);
+                    } else if (/^https?:/i.test(link)) {
+                        lines.push('URL:' + link);
+                    }
+                });
+
+                (data.links || []).forEach(function (l) {
+                    if (/^https?:/i.test(l.url || '')) {
+                        lines.push('URL:' + l.url);
+                    }
+                });
+
+                const bio = tr(id, 'bio');
+                if (bio) lines.push('NOTE:' + vcardEscape(bio));
+                lines.push('END:VCARD');
+
+                const vcfContent = lines.filter(Boolean).join('\r\n');
+                const blob = new Blob([vcfContent], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = nome.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') + '.vcf';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            }
+
+            let lastQrSvg = '';
+            function openQrModal() {
+                const modal = document.getElementById('qr-modal');
+                const container = document.getElementById('qr-container');
+                const cardUrl = window.location.href;
+
+                document.getElementById('qr-modal-title').textContent = t('qrCode');
+                document.getElementById('qr-modal-subtitle').textContent = t('qrSubtitle');
+                document.getElementById('qr-download-label').textContent = t('qrDownload');
+                document.getElementById('qr-url').textContent = cardUrl;
+
+                container.innerHTML = '';
+                if (typeof window.qrcode === 'function') {
+                    const qr = window.qrcode(0, 'M');
+                    qr.addData(cardUrl);
+                    qr.make();
+                    lastQrSvg = qr.createSvgTag({ scalable: true, margin: 2 });
+                    container.innerHTML = lastQrSvg;
+                }
+
+                modal.classList.remove('hidden');
+            }
+
+            document.getElementById('save-vcard-btn').addEventListener('click', generateAndDownloadVCard);
+            document.getElementById('qr-btn').addEventListener('click', openQrModal);
+
+            document.getElementById('qr-download-btn').addEventListener('click', function () {
+                if (!lastQrSvg) return;
+                const blob = new Blob([lastQrSvg], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'qrcode-cartao.svg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            });
+
+            document.getElementById('qr-modal-close').addEventListener('click', function () {
+                document.getElementById('qr-modal').classList.add('hidden');
+            });
+            document.getElementById('qr-modal').addEventListener('click', function (e) {
+                if (e.target === this) this.classList.add('hidden');
+            });
+
+            document.getElementById('photo-modal-close').addEventListener('click', function () {
+                document.getElementById('photo-modal').classList.add('hidden');
+            });
+            document.getElementById('photo-modal').addEventListener('click', function (e) {
+                if (e.target === this) this.classList.add('hidden');
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    document.getElementById('qr-modal').classList.add('hidden');
+                    document.getElementById('photo-modal').classList.add('hidden');
+                }
+            });
+
             langButtons.forEach(function (button) {
                 button.addEventListener('click', function () {
                     lang = button.dataset.lang;
@@ -769,32 +1673,58 @@
                 });
             });
 
-            Promise.all(Object.keys(CONTENT_FILES).map(function (key) {
-                return fetch(CONTENT_FILES[key], { cache: 'no-cache' })
-                    .then(function (response) {
-                        if (!response.ok) throw new Error(CONTENT_FILES[key] + ': HTTP ' + response.status);
-                        return response.json();
-                    })
-                    .then(function (json) {
-                        return [key, json];
-                    })
-                    .catch(function (error) {
-                        console.error('Falha ao carregar o conteúdo:', error);
-                        return [key, null];
-                    });
-            })).then(function (results) {
-                data = {};
-                results.forEach(function (result) {
-                    data[result[0]] = result[1];
-                });
-
-                if (!data.identidade) {
-                    showError('Não foi possível carregar content/identidade.json. Se você abriu o arquivo direto no computador, use um servidor local ou acesse o site publicado.');
+            async function loadFromSupabase() {
+                const cfg = window.SUPABASE_CONFIG;
+                if (!cfg || !cfg.url || !cfg.anonKey || !window.supabase) {
+                    showError(t('configError'));
                     return;
                 }
 
-                render();
-            });
+                statusEl.textContent = t('loading');
+                const client = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+                try {
+                    const results = await Promise.all([
+                        client.from('identidade').select('*').eq('id', 1).maybeSingle(),
+                        client.from('resumo_paragrafos').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('contatos').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('formacao').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('experiencias').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('links').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('fotos').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('arquivos').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
+                        client.from('secoes').select('*').eq('visivel', true).order('ordem', { ascending: true }).order('id', { ascending: true })
+                    ]);
+
+                    for (let i = 0; i < results.length; i++) {
+                        if (results[i].error) throw results[i].error;
+                    }
+
+                    if (!results[0].data) {
+                        showError(t('loadError'));
+                        return;
+                    }
+
+                    data = {
+                        identidade: results[0].data,
+                        resumo: results[1].data || [],
+                        contatos: results[2].data || [],
+                        formacao: results[3].data || [],
+                        experiencias: results[4].data || [],
+                        links: results[5].data || [],
+                        fotos: results[6].data || [],
+                        arquivos: results[7].data || [],
+                        secoes: results[8].data || []
+                    };
+
+                    render();
+                } catch (err) {
+                    console.error('Erro ao carregar dados do Supabase:', err);
+                    showError(t('loadError'));
+                }
+            }
+
+            loadFromSupabase();
 
             // Compartilhamento
             const shareBtn = document.getElementById('share-btn');
@@ -803,7 +1733,7 @@
                 const especialidade = tr(identidade, 'especialidade');
                 const shareData = {
                     title: identidade.nome || document.title,
-                    text: especialidade ? especialidade + ' - Cartão de Visita Digital' : 'Cartão de Visita Digital',
+                    text: especialidade ? especialidade + ' - ' + t('shareTitleFallback') : t('shareTitleFallback'),
                     url: window.location.href
                 };
 
@@ -812,29 +1742,13 @@
                         await navigator.share(shareData);
                     } else {
                         await navigator.clipboard.writeText(window.location.href);
-                        alert(lang === 'es'
-                            ? '¡Enlace del tarjeta copiado al portapapeles!'
-                            : 'Link do cartão copiado para a área de transferência!');
+                        alert(t('shareCopied'));
                     }
                 } catch (err) {
                     console.error('Erro ao compartilhar: ', err);
                 }
             });
         })();
-    </script>
-
-    <!-- Login por email/senha: usado apenas nos links de convite do Netlify Identity -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script>
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.on('init', function (user) {
-                if (!user) {
-                    window.netlifyIdentity.on('login', function () {
-                        document.location.href = '/admin/';
-                    });
-                }
-            });
-        }
     </script>
 </body>
 </html>
