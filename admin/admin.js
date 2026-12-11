@@ -85,6 +85,7 @@
     const globalStatus = document.getElementById('global-status');
     const tabContent = document.getElementById('tab-content');
     const navButtons = document.querySelectorAll('.nav-btn');
+    const mobileTabSelect = document.getElementById('mobile-tab-select');
 
     function showAuthMessage(type, msg) {
         authError.classList.add('hidden');
@@ -298,16 +299,29 @@
         }
     });
 
+    function switchTab(tab) {
+        state.activeTab = tab;
+        navButtons.forEach(function (b) {
+            b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        if (mobileTabSelect && mobileTabSelect.value !== tab) {
+            mobileTabSelect.value = tab;
+        }
+        showGlobalStatus(null, '');
+        renderActiveTab();
+    }
+
     navButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            state.activeTab = btn.dataset.tab;
-            navButtons.forEach(function (b) {
-                b.classList.toggle('active', b === btn);
-            });
-            showGlobalStatus(null, '');
-            renderActiveTab();
+            switchTab(btn.dataset.tab);
         });
     });
+
+    if (mobileTabSelect) {
+        mobileTabSelect.addEventListener('change', function () {
+            switchTab(mobileTabSelect.value);
+        });
+    }
 
     // Sincronização genérica de tabela em lista
     async function syncTableList(tableName, items, mapPayload) {

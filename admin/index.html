@@ -16,7 +16,7 @@
             <div class="auth-brand">
                 <i class="fas fa-id-card" aria-hidden="true"></i>
                 <h1>Painel do Cartão Digital</h1>
-                <p>Dr. Luis Fernando Delgadillo Trigo</p>
+                <p>Acesso restrito</p>
             </div>
 
             <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
@@ -26,7 +26,7 @@
             <form id="login-form" class="auth-form">
                 <div class="field">
                     <label for="login-email">E-mail</label>
-                    <input type="email" id="login-email" autocomplete="email" required placeholder="delgadillo@uol.com.br" />
+                    <input type="email" id="login-email" autocomplete="email" required placeholder="seu@email.com" />
                 </div>
                 <div class="field">
                     <label for="login-password">Senha</label>
@@ -77,6 +77,21 @@
         </header>
 
         <div class="admin-layout">
+            <div class="mobile-nav">
+                <label for="mobile-tab-select">Escolha o que editar</label>
+                <select id="mobile-tab-select" aria-label="Escolha o que editar">
+                    <option value="identidade">1. Nome, foto e especialidade</option>
+                    <option value="resumo">2. Resumo profissional</option>
+                    <option value="contatos">3. Contatos</option>
+                    <option value="formacao">4. Formação acadêmica</option>
+                    <option value="experiencias">5. Experiências profissionais</option>
+                    <option value="links">6. Links</option>
+                    <option value="fotos">7. Fotos</option>
+                    <option value="arquivos">8. Arquivos</option>
+                    <option value="aparencia">9. Aparência e Seções</option>
+                </select>
+            </div>
+
             <nav class="sidebar" aria-label="Seções do cartão">
                 <div class="sidebar-title">Escolha o que editar</div>
                 <ul id="nav-list" class="nav-list">
