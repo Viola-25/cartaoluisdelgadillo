@@ -1,117 +1,72 @@
 # Cartão de visita digital — Dr. Luis Fernando Delgadillo Trigo
 
-Site estático (HTML + CSS + JS, sem build) com painel de edição para o professor.
+Site estático (HTML + CSS + JS, sem build), hospedado no **GitHub Pages**, com banco de dados, autenticação e armazenamento de arquivos no **Supabase**.
 
-```
-index.html              → o cartão (só layout; busca o conteúdo via fetch)
-content/identidade.json → nome, foto, especialidade
-content/resumo.json     → parágrafos do resumo profissional
-content/contatos.json   → lista de contatos
-content/formacao.json   → formação acadêmica
-content/experiencias.json → experiências profissionais
-admin/index.html        → painel do Decap CMS (+ CSS de ajustes)
-admin/config.yml        → campos do formulário do painel
-assets/uploads/         → imagens enviadas pelo painel
-netlify.toml            → config de deploy (publish = raiz)
-COMO-EDITAR.md          → guia para o professor
+```text
+index.html                                      → o cartão público (consulta o Supabase via JS)
+supabase-config.js                              → URL pública e chave pública (publishable/anon) do Supabase
+admin/index.html                                → tela de login e estrutura do painel do professor
+admin/admin.css                                 → estilos do painel
+admin/admin.js                                  → lógica de edição, uploads e salvamento no Supabase
+supabase/migrations/001_criar_tabelas_curriculo.sql → schema, índices, RLS e buckets (fotos e arquivos)
+supabase/seed.sql                               → carga inicial gerada a partir de content/*.json
+content/*.json                                  → cópia de segurança dos dados originais
+COMO-EDITAR.md                                  → guia simples em português para o professor
 ```
 
 ## Como funciona
 
-1. `index.html` busca os 5 JSONs em paralelo e monta a página.
-2. O professor entra em `/admin/`, escolhe uma das 5 partes, edita e clica em **Publicar**.
-3. O Decap CMS commita o JSON alterado no branch `main` via **Git Gateway**.
-4. O Netlify detecta o commit e republica o site (~30–60s).
-
-Login: **email + senha** (Netlify Identity), sem conta no GitHub.
+1. O `index.html` carrega `supabase-config.js`, consulta em paralelo as 9 tabelas do Supabase (`identidade`, `resumo_paragrafos`, `contatos`, `formacao`, `experiencias`, `links`, `fotos`, `arquivos`, `secoes`) filtrando os itens visíveis e ordenados por `ordem`, e monta a página em português ou espanhol (quando o espanhol estiver vazio, exibe o português).
+2. O professor acessa `/admin/`, entra com e-mail e senha via **Supabase Auth**, edita qualquer seção, envia fotos ou arquivos (PDF, documentos) e clica em **Salvar**.
+3. As alterações vão direto para o Postgres e Storage do Supabase e aparecem imediatamente no site publicado no GitHub Pages, **sem precisar de conta no GitHub e sem redeploy**.
 
 ---
 
-## Setup (uma vez só)
+## Segurança e controle de acesso
 
-### 1. Publicar no Netlify
-
-1. Crie conta em <https://app.netlify.com> (pode entrar com GitHub).
-2. **Add new site → Import an existing project → GitHub** → escolha `cartaoluisdelgadillo`.
-3. Build command: **vazio**. Publish directory: **`.`** (já vem do `netlify.toml`).
-4. Deploy. Anote a URL gerada, ex.: `https://cute-fox-e090dd.netlify.app`.
-
-> **Importante:** o login por email/senha depende do Netlify Identity. Em GitHub Pages o `/admin/` não autentica.
-
-### 2. Ativar o Identity
-
-No site: **Site configuration → Identity** → **Enable Identity**.
-
-- **Registration:** `Invite only` (ninguém se cadastra sozinho).
-- **Emails → Email confirmation:** deixe ligado.
-
-### 3. Ativar o Git Gateway
-
-**Site configuration → Identity → Services → Git Gateway → Enable**.
-
-É isso que permite o painel commitar no GitHub sem o professor ter conta lá.
-
-### 4. Convidar o professor
-
-**Identity → Invite users** → email dele → **Send**.
-
-Ele recebe um email, define a senha, e é redirecionado para `/admin/`.
-
-### 5. Testar
-
-1. Abra `https://SEU-SITE.netlify.app/admin/`.
-2. Login → **Cartão de visita** → **3. Contatos**.
-3. Mude algo, **Publicar**, espere, recarregue a home.
-4. Confira no GitHub: deve aparecer um commit `CMS: atualizou cartao`.
+- **RLS ativado em todas as tabelas:**
+  - `SELECT` liberado para `anon` e `authenticated` (leitura pública do cartão).
+  - `INSERT`, `UPDATE` e `DELETE` liberados apenas para `authenticated`.
+- **Storage (`fotos` e `arquivos`):**
+  - Buckets públicos para leitura; upload, atualização e remoção liberados apenas para `authenticated`.
+- **Chaves:** `supabase-config.js` contém apenas a URL do projeto e a chave pública (`publishable` / `anon`). **Nunca** coloque `service_role` ou secret keys no código ou no repositório.
+- **Cadastro público desativado:** não há botão de criar conta em `/admin/` e o projeto no Supabase deve ficar com *Allow new users to sign up* desativado.
 
 ---
 
-## Decisões de layout do painel
+## Setup do projeto Supabase (referência)
 
-O layout do Decap é fixo; o que dá para controlar é a estrutura do formulário.
+Caso precise recriar o ambiente em outro projeto Supabase:
 
-- **5 arquivos separados** em vez de 1: cada tela de edição fica curta, e a lista de
-  conteúdo mostra 5 itens numerados e nomeados em português.
-- **Campos bilíngues achatados** (`especialidade_pt` / `especialidade_es`) em vez de
-  objetos aninhados: o widget `object` do Decap desenha uma faixa cinza vazia e
-  caixas dentro de caixas, o que confunde. Formulário plano lê melhor.
-- **Listas recolhidas** (`collapsed: true`) com `summary`: o professor vê uma linha
-  por item (`Email — delgadillo@uol.com.br`) e abre só o que quer editar.
-- **`label_singular`**: botão diz "Adicionar contato", não "Adicionar item".
-- **`hint` em quase todo campo**: explicação em português embaixo do campo.
-- **`editor.preview: false`**: sem painel de preview lateral.
-- **`show_preview_links: false`** + CSS em `admin/index.html` esconde o botão
-  "Verificar se há Pré-visualização" (o link continuava aparecendo mesmo com a opção).
-- **Títulos das seções fixos no código**: não são campos do painel.
+1. **Crie o projeto** no painel do Supabase (ex.: região `sa-east-1`).
+2. **Rode a migration** [`supabase/migrations/001_criar_tabelas_curriculo.sql`](supabase/migrations/001_criar_tabelas_curriculo.sql) no **SQL Editor** do Supabase.
+   Isso cria as 9 tabelas, índices, policies de RLS e os buckets públicos `fotos` e `arquivos`.
+3. **Rode o seed** [`supabase/seed.sql`](supabase/seed.sql) no **SQL Editor** para migrar os dados iniciais de `content/*.json`.
+4. **Configure a autenticação (usuário único do professor):**
+   - Em **Authentication → Sign In / Providers → Email**, desative **Allow new users to sign up** (para ninguém criar conta sozinho).
+   - Em **Authentication → URL Configuration**, adicione a URL do site no GitHub Pages em **Site URL** e em **Redirect URLs** (incluindo `https://SEU-USUARIO.github.io/cartaoluisdelgadillo/admin/`).
+   - Em **Authentication → Users → Add user → Create new user**, crie o usuário `delgadillo@uol.com.br` com **Auto Confirm User** marcado (ou envie o convite para ele definir a senha).
+5. **Configure [`supabase-config.js`](supabase-config.js):**
+   - Preencha `url` (Project URL) e `anonKey` (Publishable key ou anon key pública) obtidos em **Project Settings → API**.
 
-> Sveltia CMS tem UI bem mais moderna, mas **não suporta Git Gateway** — exigiria
-> conta GitHub para o professor. Por isso ficamos no Decap.
+---
 
 ## Desenvolvimento local
 
-O `fetch` não funciona abrindo o arquivo direto (`file://`). Use um servidor:
+Como a página usa scripts e requisições HTTP, sirva os arquivos por um servidor local:
 
 ```powershell
-npx serve .
-# ou
 python -m http.server 8000
+# ou
+npx serve .
 ```
 
-Para testar o painel localmente sem Netlify, use o proxy do Decap:
-
-```powershell
-npx decap-server      # proxy local na porta 8081
-```
-
-Com o proxy rodando, sirva o site em `localhost` e adicione `local_backend: true`
-ao `admin/config.yml` (só para teste — não commitar).
-
-O painel publicado (`/admin/`) só autentica no domínio do Netlify.
+Depois abra:
+- Cartão público: `http://localhost:8000/`
+- Painel administrativo: `http://localhost:8000/admin/`
 
 ## Notas técnicas
 
-- Sem dependência de build: HTML + JSON.
-- `pick()` resolve campos `{pt, es}`; `tr(obj, 'base')` resolve `base_pt` / `base_es`
-  e cai para o português quando o espanhol está vazio.
-- Ícones: Font Awesome 6 via CDN (mesma do original).
-- A home depende de JS para renderizar (SEO de cartão de visita: irrelevante).
+- Sem dependência de build: HTML + CSS + JavaScript puro com `@supabase/supabase-js@2.49.4` e `qrcode-generator@1.4.4` via CDN.
+- Ícones: Font Awesome 6 via CDN.
+- Recursos do cartão virtual: geração client-side de vCard (`.vcf`), QR Code em SVG com download, compartilhamento nativo/cópia de link, galeria de fotos com lightbox e download direto de arquivos.

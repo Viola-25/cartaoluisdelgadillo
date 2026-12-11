@@ -1,46 +1,78 @@
 # Como editar o cartão (Dr. Luis)
 
-Você não precisa mexer em código. Tudo é editado por um painel, como um formulário.
+Você não precisa mexer em código nem ter conta no GitHub. Tudo é editado por um painel simples, direto no navegador, e aparece no site na hora em que você salva.
 
-## Passo a passo
+## Como entrar no painel
 
-1. Abra no navegador: **`https://SEU-SITE.netlify.app/admin/`**
-2. Entre com o **email e a senha** que você recebeu no convite.
-3. Escolha uma das 5 partes:
+1. Abra no navegador o endereço do seu site com **`/admin/`** no final (por exemplo: `https://viola-25.github.io/cartaoluisdelgadillo/admin/`).
+2. Digite o seu **e-mail** (`delgadillo@uol.com.br`) e a sua **senha**.
+3. Clique em **Entrar**.
+   - Se esquecer a senha, preencha o seu e-mail e clique em **Esqueci a senha** para receber um link no seu e-mail.
 
-   | | Parte | O que tem dentro |
-   |---|---|---|
-   | 1 | Nome, foto e especialidade | Topo do cartão |
-   | 2 | Resumo profissional | Parágrafos do resumo |
-   | 3 | Contatos | Email, telefone, WhatsApp, Instagram, LinkedIn, Lattes |
-   | 4 | Formação acadêmica | Cursos e anos |
-   | 5 | Experiências profissionais | Cargos e instituições |
+---
 
-4. Edite o que quiser. Cada texto tem uma caixa **português** e uma **espanhol**.
-5. Clique em **Publicar** (canto superior direito).
-6. Espere cerca de 1 minuto e atualize o site (Ctrl+F5). Pronto.
+## As 9 partes que você pode editar
 
-## Como as listas funcionam
+No menu à esquerda (ou no topo, no celular), escolha o que deseja alterar:
 
-Contatos, cursos e experiências aparecem como uma lista de cartões recolhidos.
-Cada linha mostra um resumo (ex.: `Email — delgadillo@uol.com.br`).
+| Parte | O que tem dentro |
+|---|---|
+| **1. Nome, foto e especialidade** | Nome, foto de perfil, foto de capa (opcional), especialidade, frase curta (bio), endereço e link do Google Maps, texto do rodapé e botões que aparecem no topo (Salvar contato, QR Code, Compartilhar). |
+| **2. Resumo profissional** | Os parágrafos do seu resumo. |
+| **3. Contatos** | Email, telefone, WhatsApp, Instagram, LinkedIn, Currículo Lattes ou outros contatos. |
+| **4. Formação acadêmica** | Ano, curso ou título e instituição. |
+| **5. Experiências profissionais** | Cargo, instituição e a etiqueta (ex.: *Atualmente*). |
+| **6. Links** | Qualquer link extra que você quiser criar (agendamento de consulta, artigos, aulas, redes sociais), escolhendo o ícone e o texto. |
+| **7. Fotos** | Galeria de fotos com legenda (fotos de palestras, consultório, eventos). |
+| **8. Arquivos** | Currículo em PDF, artigos, certificados ou apresentações para o visitante baixar com um clique. |
+| **9. Aparência e Seções** | Cores do cartão, ordem e títulos das seções, esconder ou mostrar qualquer seção, e criar seções livres com texto e botão de link. |
 
-- **Abrir um item:** clique na linha (ou na setinha da esquerda).
-- **Adicionar:** botão **Adicionar contato / curso / experiência**.
-- **Remover:** **X** no canto direito da linha.
-- **Reordenar:** arraste pelo ícone **=**.
+---
 
-## Dicas
+## Tarefas mais comuns
 
-- **Foto:** envie uma imagem quadrada (ex.: 600×600). Ela é recortada em círculo.
-- **Espanhol vazio:** se deixar a caixa em espanhol vazia, o site mostra o texto em português.
-- **Etiqueta "Atualmente":** fica no campo **Etiqueta**. Deixe vazio para não mostrar etiqueta nenhuma.
-- **Links:** começam com `mailto:` (email), `tel:` (telefone) ou `https://` (sites).
-- **Errou?** Cada salvamento fica no histórico do site e dá para voltar atrás.
-- **Títulos das seções** (CONTATOS, FORMAÇÃO ACADÊMICA…) são fixos. Se precisar mudar, fale com quem cuida do site.
+### Salvar as alterações
+- Em cada tela, clique no botão azul **Salvar** (no topo ou no final da página).
+- Quando aparecer a mensagem verde **"Alterações salvas com sucesso!"**, o site já está atualizado. Basta clicar em **Ver site** no topo (ou atualizar a página do cartão).
 
-## Se o painel não abrir
+### Trocar a foto de perfil (ou enviar fotos para a galeria)
+1. Em **1. Nome, foto e especialidade**, clique em **Enviar nova foto**.
+2. Escolha a imagem no computador ou celular. Use uma foto quadrada (ex.: 600×600) — o site recorta automaticamente em círculo.
+3. Espere a prévia aparecer e clique em **Salvar**.
+4. Para colocar várias fotos no cartão, use a aba **7. Fotos** → **Adicionar foto** → **Enviar foto** → escreva a legenda → **Salvar**.
 
-- Confira se digitou `/admin/` no final do endereço.
-- Se a senha não funcionar, use **"Forgot password"** na tela de login.
-- Se ainda não funcionar, avise quem configurou (o painel depende do Netlify Identity estar ativo).
+### Subir um arquivo (PDF do currículo, certificado, artigo)
+1. Vá em **8. Arquivos** e clique em **Adicionar arquivo**.
+2. Clique em **Enviar arquivo (PDF, DOC, etc.)** e escolha o documento no computador.
+3. Preencha o **Título** (ex.: *Currículo Completo em PDF*) e, se quiser, uma **Descrição**.
+4. Clique em **Salvar**. O visitante verá um botão **Baixar** direto no cartão.
+
+### Criar um link novo (sem ficar preso aos contatos antigos)
+1. Vá em **6. Links** e clique em **Adicionar link**.
+2. Escolha um **ícone** clicando nos desenhos disponíveis.
+3. Preencha o **Rótulo** (ex.: *Agendamento*), o **Texto em destaque** (ex.: *Marcar consulta*) e a **URL de destino** (`https://...`).
+4. Clique em **Salvar**.
+
+### Adicionar, reordenar ou esconder um item sem apagar
+Em qualquer lista (parágrafos, contatos, cursos, experiências, links, fotos, arquivos ou seções):
+- **Abrir ou fechar um cartão:** clique na linha do item.
+- **Subir ou descer na ordem:** clique nas setinhas **↑** e **↓**.
+- **Esconder sem apagar:** clique no ícone de **olho** (<kbd>👁</kbd>). Itens ocultos não aparecem no cartão público, mas continuam guardados no painel caso queira mostrar depois.
+- **Remover de vez:** clique no **×** vermelho.
+- Lembre sempre de clicar em **Salvar** ao terminar.
+
+### Português e Espanhol
+- Todos os textos possuem um campo **português** e um campo **espanhol**.
+- Se deixar o campo em espanhol vazio, o site mostra automaticamente o texto em português.
+
+### Dicas importantes
+- **Etiqueta "Atualmente"**: nas Experiências profissionais, se deixar o campo **Etiqueta** vazio, nenhuma etiqueta azul aparece no item.
+- **Links de contato**: use `mailto:` para e-mail (ex.: `mailto:delgadillo@uol.com.br`), `tel:` para telefone (ex.: `tel:+5511999754297`) e `https://` para sites e redes sociais.
+- **Mudar cores e ordem das seções**: em **9. Aparência e Seções**, você pode trocar as cores (ou clicar em **Restaurar cores padrão**), reordenar as seções e esconder qualquer uma delas.
+
+---
+
+## Se precisar sair ou tiver problema para entrar
+- Para sair com segurança, clique em **Sair** no canto superior direito.
+- Confira se o endereço termina em `/admin/`.
+- Se a senha não funcionar, use **Esqueci a senha** na tela de login.
