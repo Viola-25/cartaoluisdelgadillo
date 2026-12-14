@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cartão de visita digital do Dr. Luis Fernando Delgadillo Trigo - Médico Pediatra e Neonatologista.">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Dr. Luis Fernando Delgadillo Trigo - Cartão de Visita Digital">
+    <meta property="og:description" content="Médico Pediatra e Neonatologista — Cartão de visita digital e currículo.">
+    <meta property="og:url" content="https://viola-25.github.io/cartaoluisdelgadillo/">
+    <meta property="og:image" content="https://i.imgur.com/Y8LzMxj.jpg">
+    <meta name="twitter:card" content="summary">
     <title>Dr. Luis Fernando Delgadillo Trigo - Cartão de Visita Digital</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#2c5aa0">
@@ -15,6 +21,9 @@
             --accent-color: #f8f9fa;
             --text-color: #2c3e50;
             --bg-color: #f5f7fa;
+            --header-text: #ffffff;
+            --header-btn-border: rgba(255, 255, 255, 0.75);
+            --header-btn-bg: rgba(255, 255, 255, 0.14);
             --light-gray: #ecf0f1;
             --border-color: #e1e8ed;
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -42,33 +51,34 @@
         }
 
         .language-selector {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: white;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.94);
             border-radius: 25px;
-            padding: 8px;
+            padding: 5px;
             box-shadow: var(--shadow);
             display: flex;
-            gap: 5px;
+            gap: 4px;
+            backdrop-filter: blur(6px);
         }
 
         .lang-btn {
-            padding: 8px 16px;
+            padding: 6px 14px;
             border: none;
             border-radius: 20px;
             background: transparent;
             color: var(--text-color);
             cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            font-size: 13px;
         }
 
         .lang-btn.active {
             background: var(--primary-color);
-            color: white;
+            color: var(--header-text);
         }
 
         .lang-btn:hover:not(.active) {
@@ -80,13 +90,9 @@
             border-radius: 20px;
             box-shadow: var(--shadow);
             overflow: hidden;
-            margin-top: 60px;
+            margin-top: 20px;
+            position: relative;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .business-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
         }
 
         .header-cover {
@@ -99,8 +105,8 @@
 
         .header {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 40px 30px;
+            color: var(--header-text);
+            padding: 46px 30px 38px;
             text-align: center;
             position: relative;
         }
@@ -180,7 +186,7 @@
         }
 
         .header-location a {
-            color: white;
+            color: var(--header-text);
             text-decoration: underline;
             text-underline-offset: 3px;
         }
@@ -201,9 +207,9 @@
             gap: 8px;
             padding: 9px 18px;
             border-radius: 25px;
-            border: 1.5px solid rgba(255, 255, 255, 0.75);
-            background: rgba(255, 255, 255, 0.14);
-            color: white;
+            border: 1.5px solid var(--header-btn-border);
+            background: var(--header-btn-bg);
+            color: var(--header-text);
             font-size: 0.92em;
             font-weight: 600;
             cursor: pointer;
@@ -215,7 +221,6 @@
             background: white;
             color: var(--primary-color);
             border-color: white;
-            transform: translateY(-2px);
         }
 
         .content {
@@ -283,10 +288,24 @@
             transition: all 0.3s ease;
         }
 
-        .contact-item:hover {
+        .contact-copy-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
             background: white;
-            box-shadow: var(--shadow);
-            transform: translateY(-2px);
+            color: #6c7a89;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .contact-copy-btn:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
         .contact-icon {
@@ -343,11 +362,6 @@
             border-left: 4px solid var(--primary-color);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
-        }
-
-        .timeline-item:hover {
-            box-shadow: var(--shadow);
-            transform: translateX(5px);
         }
 
         .timeline-item::before {
@@ -426,11 +440,6 @@
             transition: all 0.3s ease;
         }
 
-        .experience-item:hover {
-            box-shadow: var(--shadow);
-            transform: translateY(-2px);
-        }
-
         .experience-header {
             display: flex;
             justify-content: space-between;
@@ -477,9 +486,31 @@
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .photo-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
+        @media (hover: hover) and (pointer: fine) {
+            .business-card:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-hover);
+            }
+            .header-action-btn:hover {
+                transform: translateY(-2px);
+            }
+            .contact-item:hover {
+                background: white;
+                box-shadow: var(--shadow);
+                transform: translateY(-2px);
+            }
+            .timeline-item:hover {
+                box-shadow: var(--shadow);
+                transform: translateX(5px);
+            }
+            .experience-item:hover {
+                box-shadow: var(--shadow);
+                transform: translateY(-2px);
+            }
+            .photo-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow);
+            }
         }
 
         .photo-card img {
@@ -595,6 +626,77 @@
             border-radius: 4px;
         }
 
+        .retry-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Skeleton loading */
+        .skeleton-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .skeleton-box {
+            height: 72px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #edf2f7 25%, #e2e8f0 50%, #edf2f7 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.3s infinite linear;
+        }
+
+        .skeleton-line {
+            height: 16px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #edf2f7 25%, #e2e8f0 50%, #edf2f7 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.3s infinite linear;
+        }
+
+        .skeleton-line.short {
+            width: 55%;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+            z-index: 2500;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+
         /* Modais (QR Code e Lightbox de fotos) */
         .modal-backdrop {
             position: fixed;
@@ -700,16 +802,23 @@
             }
 
             .language-selector {
-                top: 10px;
-                right: 10px;
+                top: 12px;
+                right: 12px;
+                padding: 4px;
+            }
+
+            .lang-btn {
+                padding: 5px 12px;
+                font-size: 12px;
             }
 
             .business-card {
-                margin-top: 70px;
+                margin-top: 8px;
+                border-radius: 16px;
             }
 
             .header {
-                padding: 30px 20px;
+                padding: 44px 18px 28px;
             }
 
             .header-cover {
@@ -727,15 +836,15 @@
             }
 
             .doctor-name {
-                font-size: 1.8em;
+                font-size: 1.65em;
             }
 
             .specialty {
-                font-size: 1.1em;
+                font-size: 1.05em;
             }
 
             .content {
-                padding: 30px 20px;
+                padding: 26px 18px;
             }
 
             .contact-info {
@@ -767,6 +876,58 @@
             .file-download-btn {
                 width: 100%;
                 justify-content: center;
+            }
+
+            .footer {
+                padding: 26px 20px 84px;
+            }
+
+            .share-fab {
+                width: 50px;
+                height: 50px;
+                bottom: 18px;
+                right: 18px;
+                font-size: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .section,
+            .skeleton-box,
+            .skeleton-line {
+                animation: none !important;
+                opacity: 1 !important;
+            }
+            * {
+                transition: none !important;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .business-card {
+                margin-top: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .language-selector,
+            .header-actions,
+            .share-fab,
+            .contact-copy-btn,
+            .modal-backdrop,
+            .toast {
+                display: none !important;
+            }
+            .section {
+                opacity: 1 !important;
+                animation: none !important;
+                break-inside: avoid;
             }
         }
 
@@ -809,13 +970,12 @@
     </style>
 </head>
 <body>
-    <div class="language-selector">
-        <button class="lang-btn active" data-lang="pt">PT</button>
-        <button class="lang-btn" data-lang="es">ES</button>
-    </div>
-
     <div class="container">
         <div class="business-card">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="pt">PT</button>
+                <button class="lang-btn" data-lang="es">ES</button>
+            </div>
             <div class="header-cover hidden" id="header-cover"></div>
             <div class="header" id="card-header">
                 <div class="profile-photo" id="profile-photo"></div>
@@ -836,7 +996,17 @@
             </div>
 
             <div class="content" id="content">
-                <p class="status-message" id="status-message">Carregando…</p>
+                <div class="skeleton-wrap" id="status-message" aria-label="Carregando…">
+                    <div class="skeleton-grid">
+                        <div class="skeleton-box"></div>
+                        <div class="skeleton-box"></div>
+                        <div class="skeleton-box"></div>
+                        <div class="skeleton-box"></div>
+                    </div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line short"></div>
+                </div>
             </div>
 
             <div class="footer">
@@ -849,6 +1019,9 @@
     <button class="share-fab" id="share-btn" title="Compartilhar" aria-label="Compartilhar">
         <i class="fas fa-share-alt"></i>
     </button>
+
+    <!-- Toast de feedback -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
     <!-- Modal de QR Code -->
     <div class="modal-backdrop hidden" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
@@ -895,6 +1068,9 @@
                     seeMap: 'Ver no mapa',
                     downloadFile: 'Baixar',
                     shareCopied: 'Link do cartão copiado para a área de transferência!',
+                    copiedValue: 'Copiado!',
+                    vcardSaved: 'Contato baixado (.vcf)',
+                    retry: 'Tentar novamente',
                     shareTitleFallback: 'Cartão de Visita Digital',
                     loadError: 'Não foi possível carregar os dados do cartão agora. Tente atualizar a página em instantes.',
                     configError: 'Configuração do Supabase ausente em supabase-config.js.'
@@ -908,11 +1084,27 @@
                     seeMap: 'Ver en el mapa',
                     downloadFile: 'Descargar',
                     shareCopied: '¡Enlace de la tarjeta copiado al portapapeles!',
+                    copiedValue: '¡Copiado!',
+                    vcardSaved: 'Contacto descargado (.vcf)',
+                    retry: 'Intentar de nuevo',
                     shareTitleFallback: 'Tarjeta de Visita Digital',
                     loadError: 'No se pudieron cargar los datos de la tarjeta en este momento. Intente recargar la página.',
                     configError: 'Falta la configuración de Supabase en supabase-config.js.'
                 }
             };
+
+            const CACHE_KEY = 'cartao_cache_v1';
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                if (!el || !msg) return;
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.add('hidden');
+                }, 2600);
+            }
 
             const ICONS = {
                 email: 'fas fa-envelope',
@@ -1043,6 +1235,29 @@
                     text.appendChild(value);
                     a.appendChild(icon);
                     a.appendChild(text);
+
+                    if (item.tipo === 'email' || item.tipo === 'telefone') {
+                        const rawCopy = item.tipo === 'email'
+                            ? (String(item.link || '').replace(/^mailto:/i, '').trim() || value.textContent)
+                            : (value.textContent || String(item.link || '').replace(/^tel:/i, '').trim());
+                        if (rawCopy && navigator.clipboard) {
+                            const copyBtn = document.createElement('button');
+                            copyBtn.type = 'button';
+                            copyBtn.className = 'contact-copy-btn';
+                            copyBtn.title = value.textContent;
+                            copyBtn.setAttribute('aria-label', value.textContent);
+                            copyBtn.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>';
+                            copyBtn.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                navigator.clipboard.writeText(rawCopy).then(function () {
+                                    showToast(t('copiedValue') + ' ' + rawCopy);
+                                }).catch(function () {});
+                            });
+                            a.appendChild(copyBtn);
+                        }
+                    }
+
                     grid.appendChild(a);
                 });
 
@@ -1188,6 +1403,29 @@
                     text.appendChild(value);
                     a.appendChild(icon);
                     a.appendChild(text);
+
+                    if (item.tipo === 'email' || item.tipo === 'telefone') {
+                        const rawCopy = item.tipo === 'email'
+                            ? (String(item.link || '').replace(/^mailto:/i, '').trim() || value.textContent)
+                            : (value.textContent || String(item.link || '').replace(/^tel:/i, '').trim());
+                        if (rawCopy && navigator.clipboard) {
+                            const copyBtn = document.createElement('button');
+                            copyBtn.type = 'button';
+                            copyBtn.className = 'contact-copy-btn';
+                            copyBtn.title = value.textContent;
+                            copyBtn.setAttribute('aria-label', value.textContent);
+                            copyBtn.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>';
+                            copyBtn.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                navigator.clipboard.writeText(rawCopy).then(function () {
+                                    showToast(t('copiedValue') + ' ' + rawCopy);
+                                }).catch(function () {});
+                            });
+                            a.appendChild(copyBtn);
+                        }
+                    }
+
                     grid.appendChild(a);
                 });
 
@@ -1368,6 +1606,17 @@
                 return section;
             }
 
+            function isLightColor(hex) {
+                let c = String(hex || '').replace('#', '');
+                if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+                if (c.length !== 6) return false;
+                const r = parseInt(c.slice(0, 2), 16) / 255;
+                const g = parseInt(c.slice(2, 4), 16) / 255;
+                const b = parseInt(c.slice(4, 6), 16) / 255;
+                const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+                return luminance > 0.68;
+            }
+
             function applyTheme(identidade) {
                 const root = document.documentElement.style;
                 const primary = sanitizeCssColor(identidade.cor_primaria, '#2c5aa0');
@@ -1379,6 +1628,16 @@
                 root.setProperty('--secondary-color', secondary);
                 root.setProperty('--bg-color', bg);
                 root.setProperty('--text-color', text);
+
+                if (isLightColor(primary)) {
+                    root.setProperty('--header-text', '#1e293b');
+                    root.setProperty('--header-btn-border', 'rgba(30, 41, 59, 0.45)');
+                    root.setProperty('--header-btn-bg', 'rgba(255, 255, 255, 0.55)');
+                } else {
+                    root.setProperty('--header-text', '#ffffff');
+                    root.setProperty('--header-btn-border', 'rgba(255, 255, 255, 0.75)');
+                    root.setProperty('--header-btn-bg', 'rgba(255, 255, 255, 0.14)');
+                }
 
                 if (bg.toLowerCase() !== '#f5f7fa') {
                     document.body.style.background = bg;
@@ -1531,9 +1790,24 @@
                 });
             }
 
-            function showError(message) {
-                statusEl.className = 'status-message error';
-                statusEl.textContent = message;
+            function showError(message, canRetry) {
+                contentEl.innerHTML = '';
+                const p = document.createElement('p');
+                p.className = 'status-message error';
+                p.textContent = message;
+                if (canRetry) {
+                    const br = document.createElement('br');
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'retry-btn';
+                    btn.textContent = t('retry');
+                    btn.addEventListener('click', function () {
+                        loadFromSupabase();
+                    });
+                    p.appendChild(br);
+                    p.appendChild(btn);
+                }
+                contentEl.appendChild(p);
             }
 
             function vcardEscape(str) {
@@ -1603,6 +1877,7 @@
                 a.click();
                 document.body.removeChild(a);
                 setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                showToast(t('vcardSaved'));
             }
 
             let lastQrSvg = '';
@@ -1642,6 +1917,7 @@
                 a.click();
                 document.body.removeChild(a);
                 setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                showToast(t('vcardSaved'));
             });
 
             document.getElementById('qr-modal-close').addEventListener('click', function () {
@@ -1676,11 +1952,23 @@
             async function loadFromSupabase() {
                 const cfg = window.SUPABASE_CONFIG;
                 if (!cfg || !cfg.url || !cfg.anonKey || !window.supabase) {
-                    showError(t('configError'));
+                    showError(t('configError'), false);
                     return;
                 }
 
-                statusEl.textContent = t('loading');
+                let cachedJson = null;
+                try {
+                    const rawCache = localStorage.getItem(CACHE_KEY);
+                    if (rawCache) {
+                        const parsed = JSON.parse(rawCache);
+                        if (parsed && parsed.identidade) {
+                            data = parsed;
+                            cachedJson = rawCache;
+                            render();
+                        }
+                    }
+                } catch (e) {}
+
                 const client = window.supabase.createClient(cfg.url, cfg.anonKey);
 
                 try {
@@ -1701,11 +1989,11 @@
                     }
 
                     if (!results[0].data) {
-                        showError(t('loadError'));
+                        if (!data) showError(t('loadError'), true);
                         return;
                     }
 
-                    data = {
+                    const fresh = {
                         identidade: results[0].data,
                         resumo: results[1].data || [],
                         contatos: results[2].data || [],
@@ -1717,10 +2005,18 @@
                         secoes: results[8].data || []
                     };
 
-                    render();
+                    const freshJson = JSON.stringify(fresh);
+                    try {
+                        localStorage.setItem(CACHE_KEY, freshJson);
+                    } catch (e) {}
+
+                    if (freshJson !== cachedJson) {
+                        data = fresh;
+                        render();
+                    }
                 } catch (err) {
                     console.error('Erro ao carregar dados do Supabase:', err);
-                    showError(t('loadError'));
+                    if (!data) showError(t('loadError'), true);
                 }
             }
 
@@ -1742,7 +2038,7 @@
                         await navigator.share(shareData);
                     } else {
                         await navigator.clipboard.writeText(window.location.href);
-                        alert(t('shareCopied'));
+                        showToast(t('shareCopied'));
                     }
                 } catch (err) {
                     console.error('Erro ao compartilhar: ', err);
